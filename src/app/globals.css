@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #070b16;
+  --color-navy-900: #0c1222;
+  --color-navy-800: #121a30;
+  --color-navy-700: #1a2542;
+  --color-navy-600: #243258;
+  --color-gold-300: #f0d99a;
+  --color-gold-400: #e2c170;
+  --color-gold-500: #c9a24b;
+  --color-gold-600: #a37f2e;
+  --color-parchment-100: #f6efdc;
+  --color-parchment-200: #ecdfc0;
+  --color-parchment-300: #d9c59a;
+  --color-brown-600: #6b4f35;
+  --color-brown-700: #4f3a27;
+  --color-burgundy-500: #9b2c3c;
+  --color-burgundy-600: #7a1f2b;
+  --color-burgundy-700: #5c1620;
+  --color-warm-white: #f7f3ea;
+
+  --font-sans: "Noto Sans Thai", "Sarabun", "Prompt", "Leelawadee UI", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Cinzel", "Trajan Pro", "Cormorant Garamond", "Noto Serif Thai", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-navy-950);
+  background-image:
+    radial-gradient(ellipse at 20% -10%, rgba(201, 162, 75, 0.14), transparent 55%),
+    radial-gradient(ellipse at 90% 0%, rgba(122, 31, 43, 0.22), transparent 50%),
+    linear-gradient(180deg, #0c1222 0%, #070b16 100%);
+  background-attachment: fixed;
+  color: var(--color-warm-white);
+  font-family: var(--font-sans);
+}
+
+@layer components {
+  .museum-card {
+    @apply rounded-xl border border-gold-500/25 bg-navy-800/80 shadow-lg backdrop-blur-sm;
+  }
+  .museum-panel {
+    @apply rounded-xl border border-gold-500/30 bg-navy-900/80 p-5;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gold-500 px-4 py-2.5 font-semibold text-navy-950 transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-gold-500/40 px-4 py-2.5 text-parchment-100 transition hover:bg-gold-500/10 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-burgundy-500/60 px-3 py-2 text-sm text-parchment-100 transition hover:bg-burgundy-600/40 disabled:opacity-50;
+  }
+  .input-museum {
+    @apply w-full rounded-lg border border-gold-500/30 bg-navy-900/90 px-3 py-2 text-warm-white placeholder:text-parchment-300/40 focus:border-gold-400 focus:outline-none;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  .display-font {
+    font-family: var(--font-display);
+    letter-spacing: 0.04em;
+  }
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201, 162, 75, 0.7), transparent);
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #1b1b1b !important;
+  }
+}
